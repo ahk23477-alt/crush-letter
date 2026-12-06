@@ -1,0 +1,412 @@
+<!DOCTYPE html>
+<html lang="my">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>A Special Letter For You</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: "Pyidaungsu", "Noto Sans Myanmar", system-ui, -apple-system, sans-serif;
+    }
+
+    body {
+      min-height: 100vh;
+      background: linear-gradient(160deg, #ffe6ee 0%, #ffd1e0 55%, #ffc2d6 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    .floating-heart {
+      position: fixed;
+      bottom: -30px;
+      font-size: 18px;
+      opacity: 0.55;
+      pointer-events: none;
+      animation: floatUp linear infinite;
+      z-index: 0;
+    }
+
+    @keyframes floatUp {
+      0% {
+        transform: translateY(0) scale(0.9) rotate(0deg);
+        opacity: 0;
+      }
+      15% {
+        opacity: 0.65;
+      }
+      85% {
+        opacity: 0.65;
+      }
+      100% {
+        transform: translateY(-108vh) scale(1.15) rotate(20deg);
+        opacity: 0;
+      }
+    }
+
+    .card {
+      width: 100%;
+      max-width: 410px;
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(10px);
+      border-radius: 26px;
+      padding: 26px 22px;
+      box-shadow: 0 18px 45px rgba(219, 74, 125, 0.18);
+      text-align: center;
+      position: relative;
+      z-index: 1;
+      border: 2px solid #fff;
+    }
+
+    .step {
+      display: none;
+      animation: fadeIn 0.35s ease;
+    }
+
+    .step.active {
+      display: block;
+    }
+
+    @keyframes fadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(12px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* Step 1: Envelope */
+    .intro-title {
+      font-size: 20px;
+      font-weight: 700;
+      color: #b83260;
+      margin-bottom: 18px;
+    }
+
+    .envelope-box {
+      width: 220px;
+      height: 145px;
+      margin: 12px auto 22px;
+      background: linear-gradient(145deg, #ff7aa8, #f25287);
+      border-radius: 14px;
+      position: relative;
+      cursor: pointer;
+      box-shadow: 0 12px 24px rgba(242, 82, 135, 0.28);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: transform 0.25s ease;
+    }
+
+    .envelope-box:hover {
+      transform: scale(1.03);
+    }
+
+    .envelope-flap {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 0;
+      height: 0;
+      border-left: 110px solid transparent;
+      border-right: 110px solid transparent;
+      border-top: 78px solid #ff94b8;
+      border-radius: 14px;
+    }
+
+    .heart-seal {
+      position: relative;
+      z-index: 2;
+      margin-top: 14px;
+      font-size: 34px;
+      background: #fff;
+      width: 54px;
+      height: 54px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
+    }
+
+    .envelope-label {
+      color: #fff;
+      font-size: 13px;
+      font-weight: 600;
+      margin-top: 6px;
+    }
+
+    /* Step 2: Photos */
+    .section-heading {
+      font-size: 17px;
+      font-weight: 700;
+      color: #a62c56;
+      margin-bottom: 14px;
+    }
+
+    .photo-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+
+    .polaroid {
+      background: #fff;
+      padding: 7px 7px 14px;
+      border-radius: 12px;
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.08);
+      border: 1px solid #ffe0ea;
+    }
+
+    .polaroid img {
+      width: 100%;
+      height: 125px;
+      object-fit: cover;
+      border-radius: 8px;
+      display: block;
+      background: #ffeef4;
+    }
+
+    .polaroid span {
+      display: block;
+      margin-top: 6px;
+      font-size: 12px;
+      color: #8c4a62;
+    }
+
+    /* Step 3: Confession */
+    .dear-name {
+      font-size: 22px;
+      font-weight: 700;
+      color: #c92a63;
+      margin-bottom: 12px;
+      font-style: italic;
+    }
+
+    .letter-text {
+      font-size: 15px;
+      line-height: 1.85;
+      color: #4a2c38;
+      margin-bottom: 16px;
+      text-align: center;
+    }
+
+    .cute-sticker {
+      font-size: 56px;
+      margin: 8px 0 14px;
+      line-height: 1.1;
+    }
+
+    .question-text {
+      font-size: 15px;
+      font-weight: 700;
+      color: #9e2752;
+      margin-bottom: 16px;
+    }
+
+    .btn-row {
+      display: flex;
+      gap: 12px;
+      justify-content: center;
+      align-items: center;
+      min-height: 54px;
+      position: relative;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, #ff4d88, #e02466);
+      color: #fff;
+      border: none;
+      padding: 12px 24px;
+      border-radius: 999px;
+      font-size: 15px;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 8px 18px rgba(224, 36, 102, 0.28);
+      transition: transform 0.2s ease;
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+    }
+
+    .btn-no {
+      background: #ffe3ec;
+      color: #9c4362;
+      border: 1.5px solid #f7b8ce;
+      padding: 12px 22px;
+      border-radius: 999px;
+      font-size: 15px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: transform 0.18s ease, font-size 0.18s ease, padding 0.18s ease;
+    }
+
+    .hint-msg {
+      margin-top: 10px;
+      font-size: 12.5px;
+      color: #b3426a;
+      min-height: 18px;
+    }
+
+    /* Step 4: Accepted */
+    .celebrate-emoji {
+      font-size: 62px;
+      margin-bottom: 12px;
+      animation: pulseBeat 1.2s infinite;
+    }
+
+    @keyframes pulseBeat {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.12); }
+    }
+
+    .final-title {
+      font-size: 20px;
+      font-weight: 700;
+      color: #c92a63;
+      margin-bottom: 10px;
+    }
+
+    .final-sub {
+      font-size: 14.5px;
+      line-height: 1.75;
+      color: #4a2c38;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="card">
+    <!-- Step 1: Envelope -->
+    <div class="step active" id="step1">
+      <div class="intro-title">You have a letter 💌</div>
+      <div class="envelope-box" onclick="goToStep(2)">
+        <div class="envelope-flap"></div>
+        <div>
+          <div class="heart-seal">💖</div>
+          <div class="envelope-label">နှိပ်ပြီး ဖွင့်ကြည့်ပါ</div>
+        </div>
+      </div>
+      <button class="btn-primary" onclick="goToStep(2)">စာလွှာဖွင့်မယ်</button>
+    </div>
+
+    <!-- Step 2: Photos -->
+    <div class="step" id="step2">
+      <div class="section-heading">အမှတ်တရ ပုံလေးတွေ ✨</div>
+      <div class="photo-grid">
+        <div class="polaroid">
+          <!-- ဓာတ်ပုံ link ကို အောက်က src="" ထဲမှာ ထည့်ပါ -->
+          <img src="https://placehold.co/300x300/ffd6e5/b83260?text=Photo+1" alt="Photo 1" />
+          <span>ပုံလေး ၁ 💕</span>
+        </div>
+        <div class="polaroid">
+          <img src="https://placehold.co/300x300/ffd6e5/b83260?text=Photo+2" alt="Photo 2" />
+          <span>ပုံလေး ၂ 🌸</span>
+        </div>
+      </div>
+      <button class="btn-primary" onclick="goToStep(3)">Continue →</button>
+    </div>
+
+    <!-- Step 3: Confession -->
+    <div class="step" id="step3">
+      <div class="Dear - Thiri Naing">Dear Crush,</div>
+      <p class="letter-text">
+        တကယ်တော့ နင့်ကို သဘောကျနေတာ ကြာပါပြီ။<br />
+        နင့်ကို တွေ့တိုင်း ပျော်တယ်၊ နင်နဲ့ စကားပြောရရင်လည်း ပျော်တယ်။<br />
+        ဒီလိုနဲ့ တဖြည်းဖြည်းနဲ့ နင့်ကို crush မိသွားတာ ထင်တယ်... 🥺💕
+      </p>
+      <div class="cute-sticker">🧸🌹</div>
+      <div class="question-text">ငါ့ကို ဘယ်လိုထင်လဲ?</div>
+      <div class="btn-row" id="btnArea">
+        <button class="btn-primary" id="yesBtn" onclick="acceptLove()">လက်ခံတယ်</button>
+        <button class="btn-no" id="noBtn" onmouseover="dodgeNo()" ontouchstart="dodgeNo()" onclick="dodgeNo()">ငြင်းတယ်</button>
+      </div>
+      <div class="hint-msg" id="hintMsg"></div>
+    </div>
+
+    <!-- Step 4: Accepted -->
+    <div class="step" id="step4">
+      <div class="celebrate-emoji">🥰💐</div>
+      <div class="final-title">ပျော်လိုက်တာ! 💖</div>
+      <p class="final-sub">
+        အခု chat ထဲမှာ ပြန်ပြောပေးပါဦးနော်။<br />
+        ဒီနေ့ အချိန်ရရင် coffee (သို့) bubble tea လေး သွားသောက်ကြမလား? 😊✨
+      </p>
+    </div>
+  </div>
+
+  <script>
+    function goToStep(stepNum) {
+      document.querySelectorAll(".step").forEach((el) => el.classList.remove("active"));
+      document.getElementById("step" + stepNum).classList.add("active");
+    }
+
+    let dodgeCount = 0;
+    const noPhrases = [
+      "ငြင်းတယ်",
+      "သေချာလို့လား? 🥺",
+      "ထပ်စဉ်းစားပါဦး",
+      "နှိပ်လို့မရဘူးနော် 😉",
+      "လက်ခံလိုက်ပါတော့ 💕"
+    ];
+
+    function dodgeNo() {
+      const noBtn = document.getElementById("noBtn");
+      const yesBtn = document.getElementById("yesBtn");
+      const hint = document.getElementById("hintMsg");
+
+      dodgeCount++;
+
+      // Move button randomly within viewport safely
+      const maxX = Math.max(20, window.innerWidth - noBtn.offsetWidth - 24);
+      const maxY = Math.max(20, window.innerHeight - noBtn.offsetHeight - 24);
+      const randX = Math.floor(Math.random() * maxX);
+      const randY = Math.floor(Math.random() * maxY);
+
+      noBtn.style.position = "fixed";
+      noBtn.style.left = randX + "px";
+      noBtn.style.top = randY + "px";
+      noBtn.style.zIndex = "50";
+
+      noBtn.textContent = noPhrases[Math.min(dodgeCount, noPhrases.length - 1)];
+
+      // Slightly grow Yes button for playful effect
+      const scale = Math.min(1.25, 1 + dodgeCount * 0.04);
+      yesBtn.style.transform = `scale(${scale})`;
+
+      if (dodgeCount >= 2) {
+        hint.textContent = "ဘေးက 'လက်ခံတယ်' ခလုတ်လေးကို နှိပ်ကြည့်ပါလား 🥰";
+      }
+    }
+
+    function acceptLove() {
+      const noBtn = document.getElementById("noBtn");
+      if (noBtn) noBtn.style.display = "none";
+      goToStep(4);
+    }
+
+    // Floating hearts background
+    const hearts = ["💗", "💕", "💖", "🌸", "✨"];
+    for (let i = 0; i < 14; i++) {
+      const h = document.createElement("div");
+      h.className = "floating-heart";
+      h.textContent = hearts[i % hearts.length];
+      h.style.left = Math.random() * 100 + "vw";
+      h.style.animationDuration = 6 + Math.random() * 6 + "s";
+      h.style.animationDelay = Math.random() * 5 + "s";
+      document.body.appendChild(h);
+    }
+  </script>
+</body>
+</html>
